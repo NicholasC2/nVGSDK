@@ -35,7 +35,7 @@ func update_bolt() -> void:
 
 	var bolt_length := BOLT_MODEL_LENGTH * (bolt_size / 10.0)
 	mesh.position.y = bolt_length * (1.0 - screwed_in)
-	mesh.rotation.y = screwed_in * 7.26
+	mesh.rotation.y = screwed_in * 24.26
 
 	var material := mesh.get_active_material(0) as ShaderMaterial
 	if material:
