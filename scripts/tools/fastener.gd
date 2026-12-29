@@ -1,36 +1,12 @@
 extends Tool
 class_name Fastener
 
-@export var profile: nInputProfile = preload("res://controls/profile.tres")
 @export var cooldown: float = 0.2
-
-const SCREW_IN_ACTION := &"tool_screw_in"
-const SCREW_OUT_ACTION := &"tool_screw_out"
 
 var next_frame_screw: int = 0
 var current_cooldown: float = 0.0
 
-func _ready() -> void:
-	var screw_in := profile.get_action(SCREW_IN_ACTION)
-	var screw_out := profile.get_action(SCREW_OUT_ACTION)
-	
-	if screw_in:
-		screw_in.value_changed.connect(_on_screw_in)
-	
-	if screw_out:
-		screw_out.value_changed.connect(_on_screw_out)
-
-func _exit_tree() -> void:
-	var screw_in := profile.get_action(SCREW_IN_ACTION)
-	var screw_out := profile.get_action(SCREW_OUT_ACTION)
-
-	if screw_in and screw_in.value_changed.is_connected(_on_screw_in):
-		screw_in.value_changed.disconnect(_on_screw_in)
-
-	if screw_out and screw_out.value_changed.is_connected(_on_screw_out):
-		screw_out.value_changed.disconnect(_on_screw_out)
-
-func _on_screw_in(value: Vector2) -> void:
+func screw_in(value: Vector2) -> void:
 	if current_cooldown > 0:
 		return
 	
@@ -40,7 +16,7 @@ func _on_screw_in(value: Vector2) -> void:
 	current_cooldown = cooldown
 	next_frame_screw = 1
 
-func _on_screw_out(value: Vector2) -> void:
+func screw_out(value: Vector2) -> void:
 	if current_cooldown > 0:
 		return
 	
