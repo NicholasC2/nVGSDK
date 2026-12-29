@@ -6,7 +6,7 @@ uniform sampler2D rust_albedo : source_color;
 uniform sampler2D clean_normal : hint_normal;
 uniform sampler2D rust_normal : hint_normal;
 
-uniform float blend_amount : hint_range(0.0, 1.0) = 0.0;
+uniform float blend_amount : hint_range(0.0, 1.0) = 0.5;
 
 void fragment() {
 	float blend = blend_amount;

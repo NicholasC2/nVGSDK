@@ -13,6 +13,9 @@ shader_parameter/rust_albedo = ExtResource("3_281nr")
 shader_parameter/clean_normal = ExtResource("2_wkat5")
 shader_parameter/rust_normal = ExtResource("4_m4yjt")
 shader_parameter/blend_amount = 0.5
+shader_parameter/highlighted = true
+shader_parameter/highlight_color = Color(1, 0.75, 0.1, 1)
+shader_parameter/highlight_amount = 0.65
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_arejg"]
 _surfaces = [{
