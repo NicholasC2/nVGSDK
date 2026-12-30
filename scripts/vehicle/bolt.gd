@@ -42,9 +42,9 @@ func _physics_process(_delta: float) -> void:
 	var aabb := mesh.get_aabb()
 	var box := collider.shape as BoxShape3D
 	box.size = aabb.size * mesh.scale
-	collider.position = (Vector3.UP * aabb.size.y) / 2
+	box.size.y *= 2
 	
-	collision_layer = 3
+	collision_layer = 4
 
 	mesh.scale = Vector3.ONE * (bolt_size / 10.0)
 

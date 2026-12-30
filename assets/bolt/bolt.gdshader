@@ -14,6 +14,8 @@ void fragment() {
 	vec3 clean_n = texture(clean_normal, UV).rgb;
 	vec3 rust_n = texture(rust_normal, UV).rgb;
 	
+	SPECULAR = 1.0;
+	
 	ROUGHNESS = blend;
 
 	NORMAL_MAP = mix(clean_n, rust_n, blend);

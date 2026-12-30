@@ -29,7 +29,9 @@ func screw_out(value: Vector2) -> void:
 func update(player: PlayerMovement, delta: float) -> void:
 	current_cooldown = maxf(current_cooldown - delta, 0.0)
 
-	player.raycast.collision_mask = 3
+	player.raycast.collision_mask = 0
+	player.raycast.set_collision_mask_value(3, true)
+	
 	player.raycast.force_raycast_update()
 
 	if player.raycast.is_colliding():
@@ -43,5 +45,5 @@ func update(player: PlayerMovement, delta: float) -> void:
 			
 			next_frame_screw = 0
 
-	player.raycast.collision_mask = 1 | 2
+	player.raycast.collision_mask = 1 + 2
 	player.raycast.force_raycast_update()
